@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Élèves - School Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        :root {
+            --deep-navy: #06151E;
+            --dark-teal: #133F4A;
+            --ocean-blue: #22797A;
+            --turquoise: #40E0D0;
+            --light-aqua: #6FFFE9;
+            --white: #ffffff;
+            --error-red: #ef4444;
+            --success-green: #10b981;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin-top: 30px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--dark-teal) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(6, 21, 30, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(111, 255, 233, 0.1) 0%, transparent 70%);
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header .badge {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            color: var(--deep-navy);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(64, 224, 208, 0.3);
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            border: none;
+            color: var(--deep-navy);
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(64, 224, 208, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 224, 208, 0.4);
+            color: var(--deep-navy);
+        }
+
+        .eleve-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(6, 21, 30, 0.08);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            padding-top: 30px;
+        }
+
+        .eleve-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--turquoise), var(--light-aqua));
+        }
+
+        .eleve-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(6, 21, 30, 0.15);
+        }
+
+        .eleve-card .card-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .photo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .photo-ronde {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 8px 25px rgba(6, 21, 30, 0.15);
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+        }
+
+        .eleve-nom {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .eleve-filiere {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--dark-teal));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 12px rgba(34, 121, 122, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.8rem;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .info-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--deep-navy);
+            flex-shrink: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            min-width: 60px;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            flex: 1;
+            text-align: left;
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .btn-details {
+            background: linear-gradient(135deg, var(--ocean-blue), var(--dark-teal));
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-details:hover {
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(19, 63, 74, 0.3);
+            text-decoration: none;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(239, 68, 68, 0.3);
+            text-decoration: none;
+        }
+
+        .alert-custom {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .alert-custom .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(6, 21, 30, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--deep-navy), var(--dark-teal));
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 2rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            background: #f8fafc;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 0 0.25rem rgba(64, 224, 208, 0.25);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-teal);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .modal-footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 1.5rem 2rem;
+        }
+
+        .btn-modal-primary {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            border: none;
+            color: var(--deep-navy);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-modal-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(64, 224, 208, 0.3);
+        }
+
+        .cours-checkbox {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .cours-checkbox:hover {
+            border-color: var(--turquoise);
+            background: rgba(64, 224, 208, 0.05);
+        }
+
+        .date-error {
+            color: var(--error-red);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .date-success {
+            color: var(--success-green);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .date-invalid {
+            border-color: var(--error-red) !important;
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        .date-valid {
+            border-color: var(--success-green) !important;
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 2rem 1.5rem;
+                text-align: center;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .photo-container {
+                width: 100px;
+                height: 100px;
+            }
+
+            .btn-group-custom {
+                flex-direction: column;
+            }
+
+            .modal-dialog {
+                margin: 1rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .col-md-4 {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .col-md-4:nth-child(1) { animation-delay: 0.1s; }
+        .col-md-4:nth-child(2) { animation-delay: 0.2s; }
+        .col-md-4:nth-child(3) { animation-delay: 0.3s; }
+        .col-md-4:nth-child(4) { animation-delay: 0.4s; }
+        .col-md-4:nth-child(5) { animation-delay: 0.5s; }
+        .col-md-4:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container mt-4">
+
+    <div th:if="${errorMessage}" class="alert alert-custom alert-dismissible fade show" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1>👨‍🎓 Gestion des Élèves</h1>
+                <span class="badge">Total: <span th:text="${eleves.size()}">0</span> élèves</span>
+            </div>
+            <div class="d-none d-md-block">
+                <span class="text-light" style="opacity: 0.9;">Gérez les profils étudiants</span>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn create-btn" data-bs-toggle="modal" data-bs-target="#createEleveModal">
+        <span style="font-size: 1.2rem;">➕</span> Ajouter un nouvel élève
+    </button>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="e : ${eleves}">
+            <div class="card eleve-card">
+                <div class="card-body">
+                    <div class="photo-container">
+                        <img th:src="${e.photoUrl != null ? e.photoUrl : '/images/default-user.png'}"
+                             class="photo-ronde"
+                             alt="Photo élève"
+                             onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent('[[${e.nom}]] [[${e.prenom}]]') + '&background=40E0D0&color=06151E&size=200';">
+                    </div>
+
+                    <h5 class="eleve-nom" th:text="${e.nom + ' ' + e.prenom}">
+                        Nom Prénom
+                    </h5>
+
+                    <div class="eleve-filiere" th:text="${e.filiereCode}">
+                        INFO
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <span class="info-label">Email:</span>
+                        <span class="info-value" th:text="${e.email}">email@example.com</span>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">👤</div>
+                        <span class="info-label">Sexe:</span>
+                        <span class="info-value" th:text="${e.sexe}">M</span>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <a th:href="@{'/eleves/' + ${e.id}}"
+                           class="btn btn-details">
+                            👁️ Détails
+                        </a>
+
+                        <a th:href="@{'/eleves/delete/' + ${e.id}}"
+                           class="btn btn-delete"
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet élève ? Cette action est irréversible.');">
+                            🗑 Supprimer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${eleves.isEmpty()}" class="text-center py-5">
+        <div style="font-size: 4rem; opacity: 0.3; margin-bottom: 1rem;">📭</div>
+        <h3 class="text-muted">Aucun élève enregistré</h3>
+        <p class="text-muted">Commencez par ajouter votre premier élève.</p>
+    </div>
+
+</div>
+
+<div class="modal fade" id="createEleveModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <form th:action="@{/eleves/create}" method="post"
+              th:object="${eleveRequestDTO}" enctype="multipart/form-data" id="createEleveForm">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">➕ Ajouter un nouvel élève</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: brightness(0) invert(1);"></button>
+                </div>
+
+                <div class="modal-body row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Nom <span class="text-danger">*</span></label>
+                        <input class="form-control" th:field="*{nom}" placeholder="Ex: Dupont" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Prénom <span class="text-danger">*</span></label>
+                        <input class="form-control" th:field="*{prenom}" placeholder="Ex: Jean" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" th:field="*{email}" placeholder="exemple@email.com" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Sexe <span class="text-danger">*</span></label>
+                        <select class="form-select" th:field="*{sexe}" required>
+                            <option value="">Sélectionnez le sexe</option>
+                            <option th:value="'H'">👨 Homme</option>
+                            <option th:value="'F'">👩 Femme</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Nationalité <span class="text-danger">*</span></label>
+                        <input class="form-control" th:field="*{nationalite}" placeholder="Ex: Française" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Note moyenne</label>
+                        <input type="number" step="0.1" min="0" max="20"
+                               class="form-control" th:field="*{notes}" placeholder="Ex: 15.5">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Date de naissance <span class="text-danger">*</span></label>
+                        <input type="date"
+                               class="form-control"
+                               id="dateNaissanceInput"
+                               th:field="*{dateNaissance}"
+                               required>
+                        <div class="date-error" id="dateError">
+                            ❌ L'élève doit avoir au moins 17 ans
+                        </div>
+                        <div class="date-success" id="dateSuccess">
+                            ✅ Âge valide (au moins 17 ans)
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Téléphone <span class="text-danger">*</span></label>
+                        <input class="form-control" th:field="*{telephone}" placeholder="Ex: 0600000000" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Photo de profil</label>
+                        <input type="file" class="form-control" name="photo" accept="image/*">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Filière <span class="text-danger">*</span></label>
+                        <select class="form-select" th:field="*{filiereId}" required>
+                            <option value="">Sélectionnez une filière</option>
+                            <option th:each="f : ${filieres}"
+                                    th:value="${f.id}"
+                                    th:text="${f.code + ' - ' + f.nom}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Adresse complète</label>
+                        <textarea class="form-control" th:field="*{adresse}" placeholder="Adresse, Code postal, Ville" rows="2"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label mb-3">Cours suivis</label>
+                        <div class="row">
+                            <div class="col-md-4 mb-2" th:each="c : ${coursList}">
+                                <div class="cours-checkbox">
+                                    <label class="d-flex align-items-center m-0">
+                                        <input type="checkbox"
+                                               th:value="${c.id}"
+                                               th:field="*{coursIds}"
+                                               style="margin-right: 8px;">
+                                        <span th:text="${c.code}"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-modal-primary" id="submitBtn" disabled>
+                        Créer l'élève
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('dateNaissanceInput');
+        const dateError = document.getElementById('dateError');
+        const dateSuccess = document.getElementById('dateSuccess');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('createEleveForm');
+
+        function calculateMaxDate() {
+            const today = new Date();
+            const maxDate = new Date();
+            maxDate.setFullYear(today.getFullYear() - 17);
+
+            const year = maxDate.getFullYear();
+            const month = String(maxDate.getMonth() + 1).padStart(2, '0');
+            const day = String(maxDate.getDate()).padStart(2, '0');
+
+            return `${year}-${month}-${day}`;
+        }
+
+        const maxDate = calculateMaxDate();
+        dateInput.setAttribute('max', maxDate);
+
+        function calculateMinDate() {
+            const today = new Date();
+            const minDate = new Date();
+            minDate.setFullYear(today.getFullYear() - 100);
+
+            const year = minDate.getFullYear();
+            const month = String(minDate.getMonth() + 1).padStart(2, '0');
+            const day = String(minDate.getDate()).padStart(2, '0');
+
+            return `${year}-${month}-${day}`;
+        }
+
+        const minDate = calculateMinDate();
+        dateInput.setAttribute('min', minDate);
+
+        function validateBirthDate() {
+            if (!dateInput.value) {
+                return false;
+            }
+
+            const birthDate = new Date(dateInput.value);
+            const today = new Date();
+
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            return age >= 17;
+        }
+
+        function updateValidationDisplay(isValid) {
+            if (dateInput.value) {
+                if (isValid) {
+                    dateInput.classList.remove('date-invalid');
+                    dateInput.classList.add('date-valid');
+                    dateError.style.display = 'none';
+                    dateSuccess.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Créer l\'élève';
+                } else {
+                    dateInput.classList.remove('date-valid');
+                    dateInput.classList.add('date-invalid');
+                    dateError.style.display = 'block';
+                    dateSuccess.style.display = 'none';
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Âge minimum requis: 17 ans';
+                }
+            } else {
+                dateInput.classList.remove('date-valid', 'date-invalid');
+                dateError.style.display = 'none';
+                dateSuccess.style.display = 'none';
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Date de naissance requise';
+            }
+        }
+
+        dateInput.addEventListener('change', function() {
+            const isValid = validateBirthDate();
+            updateValidationDisplay(isValid);
+        });
+
+        dateInput.addEventListener('input', function() {
+            const isValid = validateBirthDate();
+            updateValidationDisplay(isValid);
+        });
+
+        if (dateInput.value) {
+            const isValid = validateBirthDate();
+            updateValidationDisplay(isValid);
+        }
+
+        form.addEventListener('submit', function(e) {
+            const isValid = validateBirthDate();
+
+            if (!isValid || !dateInput.value) {
+                e.preventDefault();
+                dateInput.focus();
+
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
+                alertDiv.innerHTML = `
+                    <strong>Erreur de validation :</strong> L'élève doit avoir au moins 17 ans.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+
+                const dateField = dateInput.parentElement;
+                dateField.appendChild(alertDiv);
+
+                setTimeout(() => {
+                    if (alertDiv.parentElement) {
+                        alertDiv.remove();
+                    }
+                }, 5000);
+            }
+        });
+
+        const modal = document.getElementById('createEleveModal');
+        modal.addEventListener('hidden.bs.modal', function() {
+            dateInput.classList.remove('date-valid', 'date-invalid');
+            dateError.style.display = 'none';
+            dateSuccess.style.display = 'none';
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Créer l\'élève';
+            form.reset();
+        });
+
+        dateInput.setAttribute('title', 'Les élèves doivent avoir au moins 17 ans');
+
+        function checkFormValidity() {
+            const requiredFields = form.querySelectorAll('[required]');
+            let allValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    allValid = false;
+                }
+            });
+
+            if (!validateBirthDate()) {
+                allValid = false;
+            }
+
+            submitBtn.disabled = !allValid;
+        }
+
+        form.querySelectorAll('[required]').forEach(field => {
+            field.addEventListener('input', checkFormValidity);
+            field.addEventListener('change', checkFormValidity);
+        });
+    });
+</script>
+</body>
+</html>

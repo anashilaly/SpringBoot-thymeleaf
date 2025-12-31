@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Détails Élève - School Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        :root {
+            --deep-navy: #06151E;
+            --dark-teal: #133F4A;
+            --ocean-blue: #22797A;
+            --turquoise: #40E0D0;
+            --light-aqua: #6FFFE9;
+            --white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin-top: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(64, 224, 208, 0.2);
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0;
+        }
+
+        .title-icon {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #64748b, #94a3b8);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(100, 116, 139, 0.2);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(100, 116, 139, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(6, 21, 30, 0.1);
+            height: 100%;
+            position: relative;
+        }
+
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--turquoise), var(--light-aqua));
+        }
+
+        .eleve-photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .photo-actions {
+            padding: 1.5rem;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #ffb347, #ffcc33);
+            color: #333;
+        }
+
+        .btn-cours {
+            background: linear-gradient(135deg, var(--ocean-blue), var(--dark-teal));
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #ffcc33, #ffb347);
+        }
+
+        .btn-cours:hover {
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(6, 21, 30, 0.1);
+            height: 100%;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--turquoise), var(--light-aqua));
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+            color: white;
+            padding: 1.2rem 1.8rem;
+            border-bottom: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body-custom {
+            padding: 1.8rem;
+        }
+
+        .info-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--turquoise);
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            color: var(--deep-navy);
+            font-weight: 600;
+        }
+
+        .cours-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .cours-badge {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            color: var(--deep-navy);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(64, 224, 208, 0.2);
+        }
+
+        .empty-cours {
+            color: #94a3b8;
+            font-style: italic;
+            padding: 1rem;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .alert-custom {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .alert-custom .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(6, 21, 30, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--deep-navy), var(--dark-teal));
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 2rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            background: #f8fafc;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 0 0.25rem rgba(64, 224, 208, 0.25);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-teal);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .modal-footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 1.5rem 2rem;
+        }
+
+        .btn-modal-primary {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            border: none;
+            color: var(--deep-navy);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-modal-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(64, 224, 208, 0.3);
+        }
+
+        .cours-checkbox-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .cours-checkbox-item:hover {
+            border-color: var(--turquoise);
+            background: rgba(64, 224, 208, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .cours-checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .info-group {
+                grid-template-columns: 1fr;
+            }
+
+            .eleve-photo {
+                height: 250px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-card, .info-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <div th:if="${errorMessage}" class="alert alert-custom alert-dismissible fade show" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="page-header">
+        <div class="page-title">
+            <span class="title-icon">👨‍🎓</span>
+            <h1>Profil de l'Élève</h1>
+        </div>
+        <a href="/eleves" class="btn btn-back">
+            <span>⬅</span> Retour à la liste
+        </a>
+    </div>
+
+    <div class="row mt-3">
+
+        <div class="col-md-4 mb-4">
+            <div class="photo-card">
+                <img th:src="${eleve.photoUrl != null ? eleve.photoUrl : '/images/default-user.png'}"
+                     class="eleve-photo"
+                     alt="Photo élève"
+                     onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent('[[${eleve.nom}]] [[${eleve.prenom}]]') + '&background=40E0D0&color=06151E&size=400';">
+
+                <div class="photo-actions">
+                    <button class="btn-action btn-edit"
+                            data-bs-toggle="modal"
+                            data-bs-target="#updateEleveModal">
+                        <span>✏</span> Modifier l'élève
+                    </button>
+
+                    <button class="btn-action btn-cours"
+                            data-bs-toggle="modal"
+                            data-bs-target="#affecterCoursModal">
+                        <span>📚</span> Gérer les cours
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <div style="font-size: 2.5rem; color: var(--dark-teal);">
+                            <span th:text="${eleve.nom.charAt(0)}"></span><span th:text="${eleve.prenom.charAt(0)}"></span>
+                        </div>
+                        <h4 class="mt-2" th:text="${eleve.nom + ' ' + eleve.prenom}">Nom Prénom</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8 mb-4">
+            <div class="info-card">
+                <div class="card-header-custom">
+                    <span>📋</span> Informations Personnelles
+                </div>
+
+                <div class="card-body-custom">
+                    <div class="info-group">
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <div class="info-value" th:text="${eleve.email}">email@example.com</div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Sexe</span>
+                            <div class="info-value" th:text="${eleve.sexe}">M</div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Nationalité</span>
+                            <div class="info-value" th:text="${eleve.nationalite}">Française</div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Téléphone</span>
+                            <div class="info-value" th:text="${eleve.telephone}">0600000000</div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Adresse</span>
+                            <div class="info-value" th:text="${eleve.adresse}">Adresse</div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Date de naissance</span>
+                            <div class="info-value" th:text="${eleve.dateNaissance}">01/01/2000</div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Note moyenne</span>
+                            <div class="info-value" th:text="${eleve.notes}">15.5</div>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Statut</span>
+                            <div class="info-value" th:text="${eleve.status}">Active</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="card-header-custom" style="font-size: 1.1rem; padding: 1rem 1.5rem;">
+                            <span>🏫</span> Filière
+                        </div>
+                        <div class="p-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="
+                                    background: linear-gradient(135deg, var(--ocean-blue), var(--dark-teal));
+                                    color: white;
+                                    width: 50px;
+                                    height: 50px;
+                                    border-radius: 12px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 1.5rem;
+                                    font-weight: bold;
+                                " th:text="${eleve.filiereCode != null ? eleve.filiereCode.charAt(0) : 'F'}">
+                                    F
+                                </div>
+                                <div>
+                                    <h5 class="mb-1" th:text="${eleve.filiereNom}">Nom de la filière</h5>
+                                    <p class="text-muted mb-0" th:text="${eleve.filiereCode}">CODE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="card-header-custom" style="font-size: 1.1rem; padding: 1rem 1.5rem;">
+                            <span>📚</span> Cours suivis
+                        </div>
+                        <div class="p-3">
+                            <div th:if="${eleve.cours != null and !eleve.cours.isEmpty()}" class="cours-list">
+                                <div th:each="c : ${eleve.cours}" class="cours-badge">
+                                    <span>📘</span>
+                                    <span th:text="${c.code + ' - ' + c.intitule}">CODE - Intitulé</span>
+                                </div>
+                            </div>
+                            <div th:if="${eleve.cours == null or eleve.cours.isEmpty()}" class="empty-cours">
+                                <span>📭</span> Aucun cours affecté à cet élève
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="card-header-custom" style="font-size: 1.1rem; padding: 1rem 1.5rem;">
+                            <span>📁</span> Dossier administratif
+                        </div>
+                        <div class="p-3">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <span class="info-label">Numéro d'inscription</span>
+                                    <div class="info-value" th:text="${eleve.numeroInscription}">N/A</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <span class="info-label">Date de création</span>
+                                    <div class="info-value" th:text="${eleve.dateCreationDossier}">N/A</div>
+                                </div>
+                                <div class="col-12" th:if="${eleve.observation != null and !eleve.observation.isEmpty()}">
+                                    <span class="info-label">Observation</span>
+                                    <div class="info-value" th:text="${eleve.observation}">Observation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="updateEleveModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form th:action="@{'/eleves/update/' + ${eleve.id}}" method="post">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">✏ Modifier l'élève</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: brightness(0) invert(1);"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <label class="form-label">Téléphone</label>
+                        <input class="form-control"
+                               name="telephone"
+                               th:value="${eleve.telephone}"
+                               placeholder="Ex: 0600000000">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Adresse</label>
+                        <textarea class="form-control"
+                                  name="adresse"
+                                  rows="3"
+                                  placeholder="Adresse complète"
+                                  th:text="${eleve.adresse}"></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Statut</label>
+                        <select class="form-select" name="status">
+                            <option value="Active" th:selected="${eleve.status == 'Active'}">✅ Active</option>
+                            <option value="Inactive" th:selected="${eleve.status == 'Inactive'}">⏸️ Inactive</option>
+                            <option value="Gradue" th:selected="${eleve.status == 'Gradue'}">🎓 Gradue</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Observation</label>
+                        <textarea class="form-control"
+                                  name="observation"
+                                  rows="3"
+                                  placeholder="Notes ou observations"
+                                  th:text="${eleve.observation}"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button class="btn btn-modal-primary">Enregistrer les modifications</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="affecterCoursModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <form th:action="@{'/eleves/' + ${eleve.id} + '/cours'}" method="post">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📚 Gérer les cours de l'élève</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: brightness(0) invert(1);"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="text-muted mb-4">Cochez les cours que <strong th:text="${eleve.nom + ' ' + eleve.prenom}"></strong> doit suivre :</p>
+
+                    <div class="row">
+                        <div class="col-md-6" th:each="c : ${coursList}">
+                            <div class="cours-checkbox-item">
+                                <label class="d-flex align-items-center m-0" style="cursor: pointer;">
+                                    <input type="checkbox"
+                                           name="coursIds"
+                                           th:value="${c.id}"
+                                           th:checked="${coursIdsAffectes.contains(c.id)}"
+                                           style="margin-right: 12px;">
+                                    <div>
+                                        <div class="fw-bold" th:text="${c.code}">CODE</div>
+                                        <div class="text-muted small" th:text="${c.intitule}">Intitulé du cours</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button class="btn btn-modal-primary">Mettre à jour les cours</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

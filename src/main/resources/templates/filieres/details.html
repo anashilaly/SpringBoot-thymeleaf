@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Détails Filière - School Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        :root {
+            --deep-navy: #06151E;
+            --dark-teal: #133F4A;
+            --ocean-blue: #22797A;
+            --turquoise: #40E0D0;
+            --light-aqua: #6FFFE9;
+            --white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding-bottom: 3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin-top: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(64, 224, 208, 0.2);
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0;
+        }
+
+        .title-icon {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 15px 35px rgba(6, 21, 30, 0.1);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--turquoise), var(--light-aqua));
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--deep-navy), var(--dark-teal));
+            color: white;
+            padding: 1.8rem 2rem;
+            border-bottom: none;
+        }
+
+        .card-title-custom {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-body-custom {
+            padding: 2.5rem 2rem;
+        }
+
+        .info-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        .badge-code {
+            background: linear-gradient(135deg, var(--ocean-blue), var(--dark-teal));
+            color: white;
+            box-shadow: 0 4px 12px rgba(34, 121, 122, 0.2);
+        }
+
+        .badge-id {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .info-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            color: var(--deep-navy);
+            font-weight: 600;
+        }
+
+        .courses-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(6, 21, 30, 0.08);
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(64, 224, 208, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-teal);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .course-count {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            color: var(--deep-navy);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(64, 224, 208, 0.2);
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(6, 21, 30, 0.05);
+        }
+
+        .custom-table thead {
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+        }
+
+        .custom-table th {
+            color: white;
+            font-weight: 600;
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border: none;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .custom-table tbody tr {
+            background: white;
+            transition: all 0.2s ease;
+        }
+
+        .custom-table tbody tr:hover {
+            background: rgba(64, 224, 208, 0.08);
+            transform: translateX(5px);
+        }
+
+        .custom-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .custom-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-empty {
+            text-align: center;
+            padding: 3rem !important;
+            color: #94a3b8;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #94a3b8;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #64748b, #94a3b8);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(100, 116, 139, 0.2);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(100, 116, 139, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .card-header-custom,
+            .card-body-custom {
+                padding: 1.5rem;
+            }
+
+            .info-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .custom-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-card,
+        .courses-section {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .custom-table tbody tr {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .custom-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+        .custom-table tbody tr:nth-child(2) { animation-delay: 0.2s; }
+        .custom-table tbody tr:nth-child(3) { animation-delay: 0.3s; }
+        .custom-table tbody tr:nth-child(4) { animation-delay: 0.4s; }
+        .custom-table tbody tr:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+<div class="container mt-4">
+
+    <div class="page-header">
+        <div class="page-title">
+            <span class="title-icon">📚</span>
+            <h1>Détails de la Filière</h1>
+        </div>
+        <a href="/filieres" class="btn btn-back">
+            <span>⬅</span> Retour à la liste
+        </a>
+    </div>
+
+    <div class="detail-card">
+        <div class="card-header-custom">
+            <h2 class="card-title-custom">
+                <span>🏫</span>
+                <span th:text="${filiere.nom}">Nom Filière</span>
+            </h2>
+        </div>
+
+        <div class="card-body-custom">
+            <div class="mb-4">
+                <span class="info-badge badge-code">
+                    <span>🔤</span>
+                    Code: <span th:text="${filiere.code}">CODE</span>
+                </span>
+                <span class="info-badge badge-id">
+                    <span>🆔</span>
+                    ID: <span th:text="${filiere.id}">ID</span>
+                </span>
+            </div>
+
+            <div class="info-group">
+                <div class="info-item">
+                    <span class="info-label">Nom Complet</span>
+                    <div class="info-value" th:text="${filiere.nom}">Nom de la filière</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Code Identifiant</span>
+                    <div class="info-value" th:text="${filiere.code}">CODE001</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Identifiant Unique</span>
+                    <div class="info-value" th:text="${filiere.id}">1</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="courses-section">
+        <div class="section-header">
+            <h3 class="section-title">
+                <span>📚</span>
+                Cours Associés à cette Filière
+            </h3>
+            <span class="course-count" th:text="${filiere.coursDTOS.size()}">0</span>
+        </div>
+
+        <div th:if="${filiere.coursDTOS != null and !filiere.coursDTOS.isEmpty()}">
+            <table class="custom-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Code</th>
+                    <th>Intitulé du Cours</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="cours : ${filiere.coursDTOS}">
+                    <td th:text="${cours.id}">1</td>
+                    <td th:text="${cours.code}">CODE01</td>
+                    <td th:text="${cours.intitule}">Intitulé du cours</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${filiere.coursDTOS == null or filiere.coursDTOS.isEmpty()}" class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h4>Aucun cours associé</h4>
+            <p>Cette filière ne contient pas encore de cours. Ajoutez des cours depuis la gestion des cours.</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

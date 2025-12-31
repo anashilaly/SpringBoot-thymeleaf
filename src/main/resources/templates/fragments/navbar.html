@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="navbar" class="navbar-container">
+
+    <div class="navbar-content">
+
+        <div class="navbar-brand">
+            <div class="logo-icon">🎓</div>
+            <div class="brand-text">
+                <span class="brand-main">School</span>
+                <span class="brand-sub">Manager</span>
+            </div>
+        </div>
+
+        <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+            <span class="toggle-line"></span>
+            <span class="toggle-line"></span>
+            <span class="toggle-line"></span>
+        </button>
+
+        <div class="navbar-menu" id="navbarMenu">
+
+            <ul class="nav-list">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">Accueil</span>
+                        <span class="nav-hover"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/eleves">
+                        <span class="nav-icon">👩‍🎓</span>
+                        <span class="nav-text">Élèves</span>
+                        <span class="nav-hover"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/filieres">
+                        <span class="nav-icon">🏫</span>
+                        <span class="nav-text">Filières</span>
+                        <span class="nav-hover"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/cours">
+                        <span class="nav-icon">📚</span>
+                        <span class="nav-text">Cours</span>
+                        <span class="nav-hover"></span>
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="nav-indicator"></div>
+
+        </div>
+
+    </div>
+
+    <div class="navbar-accent"></div>
+
+    <style>
+        :root {
+            --deep-navy: #06151E;
+            --dark-teal: #133F4A;
+            --ocean-blue: #22797A;
+            --turquoise: #40E0D0;
+            --light-aqua: #6FFFE9;
+            --white: #ffffff;
+            --light-gray: rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-container {
+            background: linear-gradient(135deg, rgba(6, 21, 30, 0.95) 0%, rgba(19, 63, 74, 0.95) 100%);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(64, 224, 208, 0.2);
+            box-shadow: 0 8px 32px rgba(6, 21, 30, 0.3);
+            position: relative;
+            padding: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 4px 8px rgba(111, 255, 233, 0.3));
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand-main {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--turquoise), var(--light-aqua));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-sub {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .toggle-line {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: linear-gradient(to right, var(--turquoise), var(--light-aqua));
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 10px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(64, 224, 208, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+            background: rgba(19, 63, 74, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::before {
+            opacity: 1;
+        }
+
+        .nav-link:hover .nav-icon {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 0 8px rgba(111, 255, 233, 0.5));
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-text {
+            font-size: 1rem;
+        }
+
+        .nav-hover {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--turquoise), var(--light-aqua));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover .nav-hover {
+            width: 70%;
+        }
+
+        .nav-indicator {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg,
+            transparent 0%,
+            var(--turquoise) 20%,
+            var(--light-aqua) 50%,
+            var(--turquoise) 80%,
+            transparent 100%);
+            opacity: 0.5;
+            animation: shimmer 3s infinite linear;
+        }
+
+        .navbar-accent {
+            height: 4px;
+            background: linear-gradient(90deg,
+            transparent,
+            var(--turquoise),
+            var(--light-aqua),
+            var(--turquoise),
+            transparent);
+            box-shadow: 0 0 20px rgba(111, 255, 233, 0.3);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-content {
+                padding: 0 20px;
+                min-height: 70px;
+            }
+
+            .navbar-toggle {
+                display: flex;
+            }
+
+            .navbar-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: linear-gradient(135deg, rgba(6, 21, 30, 0.98) 0%, rgba(19, 63, 74, 0.98) 100%);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                padding: 20px;
+                border-left: 1px solid rgba(64, 224, 208, 0.2);
+                transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                z-index: 1000;
+            }
+
+            .navbar-menu.active {
+                right: 0;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+            }
+
+            .nav-link {
+                padding: 20px;
+                justify-content: center;
+                font-size: 1.1rem;
+            }
+
+            .brand-main {
+                font-size: 1.5rem;
+            }
+
+            .logo-icon {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand {
+                gap: 10px;
+            }
+
+            .brand-text {
+                display: none;
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggle = document.getElementById('navbarToggle');
+            const menu = document.getElementById('navbarMenu');
+
+            if (toggle && menu) {
+                toggle.addEventListener('click', function() {
+                    menu.classList.toggle('active');
+
+                    const lines = document.querySelectorAll('.toggle-line');
+                    if (menu.classList.contains('active')) {
+                        lines[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                        lines[1].style.opacity = '0';
+                        lines[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+                    } else {
+                        lines[0].style.transform = 'none';
+                        lines[1].style.opacity = '1';
+                        lines[2].style.transform = 'none';
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (window.innerWidth <= 768) {
+                        if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+                            menu.classList.remove('active');
+                            const lines = document.querySelectorAll('.toggle-line');
+                            lines[0].style.transform = 'none';
+                            lines[1].style.opacity = '1';
+                            lines[2].style.transform = 'none';
+                        }
+                    }
+                });
+            }
+
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                    link.style.color = 'var(--light-aqua)';
+                    link.querySelector('.nav-hover').style.width = '70%';
+                }
+            });
+        });
+    </script>
+
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cours - School Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        :root {
+            --deep-navy: #06151E;
+            --dark-teal: #133F4A;
+            --ocean-blue: #22797A;
+            --turquoise: #40E0D0;
+            --light-aqua: #6FFFE9;
+            --white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin-top: 30px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--dark-teal) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(6, 21, 30, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(111, 255, 233, 0.1) 0%, transparent 70%);
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header .badge {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            color: var(--deep-navy);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(64, 224, 208, 0.3);
+        }
+
+        .filter-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(6, 21, 30, 0.08);
+            border: 1px solid rgba(64, 224, 208, 0.1);
+        }
+
+        .filter-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-teal);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-select, .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus, .form-control:focus {
+            border-color: var(--turquoise);
+            box-shadow: 0 0 0 0.25rem rgba(64, 224, 208, 0.25);
+        }
+
+        .btn-filter {
+            background: linear-gradient(135deg, var(--ocean-blue), var(--dark-teal));
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-filter:hover {
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 121, 122, 0.3);
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            border: none;
+            color: var(--deep-navy);
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(64, 224, 208, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 224, 208, 0.4);
+            color: var(--deep-navy);
+        }
+
+        .cours-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(6, 21, 30, 0.08);
+            height: 100%;
+            position: relative;
+        }
+
+        .cours-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--turquoise), var(--light-aqua));
+        }
+
+        .cours-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(6, 21, 30, 0.15);
+        }
+
+        .cours-card .card-body {
+            padding: 1.8rem;
+        }
+
+        .card-code {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--deep-navy);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--dark-teal), var(--ocean-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card-intitule {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .card-filiere {
+            display: inline-block;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            color: #334155;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #ffb347, #ffcc33);
+            border: none;
+            color: #333;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #ffcc33, #ffb347);
+            color: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 179, 71, 0.3);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(239, 68, 68, 0.3);
+            text-decoration: none;
+        }
+
+        .alert-custom {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .alert-custom .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+
+        .alert-custom .btn-close:hover {
+            opacity: 1;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(6, 21, 30, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--deep-navy), var(--dark-teal));
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 2rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            background: #f8fafc;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-teal);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .modal-footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 1.5rem 2rem;
+        }
+
+        .btn-modal-primary {
+            background: linear-gradient(135deg, var(--turquoise), var(--light-aqua));
+            border: none;
+            color: var(--deep-navy);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-modal-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(64, 224, 208, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 2rem 1.5rem;
+                text-align: center;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn-group-custom {
+                flex-direction: column;
+            }
+
+            .filter-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .col-md-4 {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .col-md-4:nth-child(1) { animation-delay: 0.1s; }
+        .col-md-4:nth-child(2) { animation-delay: 0.2s; }
+        .col-md-4:nth-child(3) { animation-delay: 0.3s; }
+        .col-md-4:nth-child(4) { animation-delay: 0.4s; }
+        .col-md-4:nth-child(5) { animation-delay: 0.5s; }
+        .col-md-4:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container mt-4">
+
+    <div th:if="${errorMessage}" class="alert alert-custom alert-dismissible fade show" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1>📘 Gestion des Cours</h1>
+                <span class="badge">Total: <span th:text="${coursList.size()}">0</span> cours</span>
+            </div>
+            <div class="d-none d-md-block">
+                <span class="text-light" style="opacity: 0.9;">Organisez vos matières académiques</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-card">
+        <div class="filter-title">
+            <span>🔍</span>
+            Filtre de Recherche
+        </div>
+
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label">Filtrer par filière</label>
+                <select name="filiereId" class="form-select">
+                    <option value="" th:selected="${filterFiliereId == null}">
+                        📚 Toutes les filières
+                    </option>
+                    <option th:each="f : ${filieres}"
+                            th:value="${f.id}"
+                            th:text="${f.code + ' - ' + f.nom}"
+                            th:selected="${filterFiliereId == f.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-filter">
+                    <span>🔍</span> Appliquer le filtre
+                </button>
+            </div>
+
+            <div class="col-md-3" th:if="${filterFiliereId != null}">
+                <a href="/cours" class="btn" style="
+                    background: linear-gradient(135deg, #94a3b8, #64748b);
+                    color: white;
+                    font-weight: 600;
+                    padding: 0.8rem 1.8rem;
+                    border-radius: 10px;
+                    transition: all 0.3s ease;
+                    text-decoration: none;
+                    width: 100%;
+                    display: block;
+                    text-align: center;
+                ">
+                    <span>🗑</span> Effacer le filtre
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <button class="btn create-btn" data-bs-toggle="modal" data-bs-target="#createCoursModal">
+        <span style="font-size: 1.2rem;">➕</span> Ajouter un nouveau cours
+    </button>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="cours : ${coursList}">
+            <div class="card cours-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <div class="card-code" th:text="${cours.code}">CODE</div>
+                            <div class="card-intitule" th:text="${cours.intitule}">Intitulé</div>
+                        </div>
+                        <span class="text-muted" style="font-size: 1.8rem;">📘</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="card-filiere">
+                            <strong>🏫 Filière :</strong>
+                            <span th:text="${cours.filiereCode}">Code</span>
+                        </span>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn btn-edit"
+                                data-bs-toggle="modal"
+                                th:data-bs-target="'#updateCoursModal' + ${cours.id}">
+                            ✏ Modifier
+                        </button>
+
+                        <a class="btn btn-delete"
+                           th:href="@{'/cours/delete/' + ${cours.id}}"
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ? Cette action est irréversible.');">
+                            🗑 Supprimer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${coursList.isEmpty()}" class="text-center py-5">
+        <div style="font-size: 4rem; opacity: 0.3; margin-bottom: 1rem;">📭</div>
+        <h3 class="text-muted">Aucun cours trouvé</h3>
+        <p class="text-muted" th:if="${filterFiliereId != null}">
+            Aucun cours n'est associé à cette filière.
+        </p>
+        <p class="text-muted" th:unless="${filterFiliereId != null}">
+            Commencez par ajouter votre premier cours.
+        </p>
+    </div>
+
+</div>
+
+
+<div class="modal fade" id="createCoursModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+
+        <form th:action="@{/cours/create}" method="post" th:object="${coursRequestDTO}">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">➕ Créer un nouveau cours</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: brightness(0) invert(1);"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-4">
+                        <label class="form-label">Code du cours</label>
+                        <input class="form-control" th:field="*{code}" placeholder="Ex: INF101, MAT201">
+                        <div class="form-text">Code unique identifiant le cours</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Intitulé du cours</label>
+                        <input class="form-control" th:field="*{intitule}" placeholder="Ex: Algorithmique, Analyse Mathématique">
+                        <div class="form-text">Nom complet du cours</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Filière associée</label>
+                        <select class="form-select" th:field="*{filiereId}">
+                            <option value="">Sélectionnez une filière</option>
+                            <option th:each="f : ${filieres}"
+                                    th:value="${f.id}"
+                                    th:text="${f.code + ' - ' + f.nom}">
+                            </option>
+                        </select>
+                        <div class="form-text">Sélectionnez la filière à laquelle appartient ce cours</div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button class="btn btn-modal-primary">Créer le cours</button>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<div th:each="cours : ${coursList}"
+     class="modal fade"
+     th:id="'updateCoursModal' + ${cours.id}"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <form th:action="@{'/cours/update/' + ${cours.id}}" method="post">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">✏ Modifier le cours</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: brightness(0) invert(1);"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-4">
+                        <label class="form-label">Code</label>
+                        <input class="form-control"
+                               name="code"
+                               th:value="${cours.code}"
+                               placeholder="Code du cours">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Intitulé</label>
+                        <input class="form-control"
+                               name="intitule"
+                               th:value="${cours.intitule}"
+                               placeholder="Intitulé du cours">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Filière</label>
+                        <select class="form-select" name="filiereId">
+                            <option th:each="f : ${filieres}"
+                                    th:value="${f.id}"
+                                    th:text="${f.code + ' - ' + f.nom}"
+                                    th:selected="${cours.filiereId == f.id}">
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button class="btn btn-modal-primary">Enregistrer les modifications</button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
